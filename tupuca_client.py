@@ -13,6 +13,7 @@ de ambiente.
 from __future__ import annotations
 
 import os
+import time
 from typing import Any, Optional
 
 CLIENT_MODE = os.getenv("TUPUCA_MODE", "mock").lower()
@@ -25,32 +26,32 @@ BASE_URL = os.getenv("TUPUCA_API_BASE", "https://api.tupuca.com")
 # ---------------------------------------------------------------------------
 
 _MOCK_RESTAURANTS = [
-    {"id": "r_001", "name": "Kilombo Grill", "cuisine": "Angolana", "rating": 4.6, "eta_min": 35, "delivery_fee": 1500, "lat": -8.916, "lng": 13.204},
-    {"id": "r_002", "name": "Mãe África", "cuisine": "Angolana", "rating": 4.8, "eta_min": 40, "delivery_fee": 1800, "lat": -8.912, "lng": 13.200},
-    {"id": "r_003", "name": "Sushi Luanda", "cuisine": "Japonesa", "rating": 4.4, "eta_min": 45, "delivery_fee": 2500, "lat": -8.918, "lng": 13.210},
-    {"id": "r_004", "name": "Burger Angola", "cuisine": "Fast food", "rating": 4.2, "eta_min": 25, "delivery_fee": 1200, "lat": -8.915, "lng": 13.205},
-    {"id": "r_005", "name": "O Mufete da Ilha", "cuisine": "Angolana", "rating": 4.9, "eta_min": 50, "delivery_fee": 2000, "lat": -8.820, "lng": 13.240},
-    {"id": "r_006", "name": "Pizza Pronta", "cuisine": "Italiana", "rating": 4.3, "eta_min": 30, "delivery_fee": 1500, "lat": -8.914, "lng": 13.202},
+    {"id": "r_001", "name": "Kilombo Grill",    "cuisine": "Angolana",  "rating": 4.6, "eta_min": 35, "delivery_fee": 1500, "lat": -8.916, "lng": 13.204, "open": "10:00", "close": "23:00", "dietary": ["sem_gluten"]},
+    {"id": "r_002", "name": "Mãe África",       "cuisine": "Angolana",  "rating": 4.8, "eta_min": 40, "delivery_fee": 1800, "lat": -8.912, "lng": 13.200, "open": "11:00", "close": "23:30", "dietary": []},
+    {"id": "r_003", "name": "Sushi Luanda",     "cuisine": "Japonesa",  "rating": 4.4, "eta_min": 45, "delivery_fee": 2500, "lat": -8.918, "lng": 13.210, "open": "12:00", "close": "23:00", "dietary": ["sem_gluten"]},
+    {"id": "r_004", "name": "Burger Angola",    "cuisine": "Fast food", "rating": 4.2, "eta_min": 25, "delivery_fee": 1200, "lat": -8.915, "lng": 13.205, "open": "10:00", "close": "02:00", "dietary": ["vegetariano"]},
+    {"id": "r_005", "name": "O Mufete da Ilha", "cuisine": "Angolana",  "rating": 4.9, "eta_min": 50, "delivery_fee": 2000, "lat": -8.820, "lng": 13.240, "open": "11:30", "close": "22:00", "dietary": []},
+    {"id": "r_006", "name": "Pizza Pronta",     "cuisine": "Italiana",  "rating": 4.3, "eta_min": 30, "delivery_fee": 1500, "lat": -8.914, "lng": 13.202, "open": "11:00", "close": "01:00", "dietary": ["vegetariano"]},
 ]
 
 _MOCK_MENUS = {
     "r_001": [
-        {"name": "Calulu de peixe", "price": 6500, "category": "Pratos principais", "available": True},
-        {"name": "Funge com muamba de galinha", "price": 5500, "category": "Pratos principais", "available": True},
-        {"name": "Gindungo caseiro", "price": 1200, "category": "Molhos", "available": True},
+        {"id": "r_001_1", "name": "Calulu de peixe", "price": 6500, "category": "Pratos principais", "available": True, "dietary": []},
+        {"id": "r_001_2", "name": "Funge com muamba de galinha", "price": 5500, "category": "Pratos principais", "available": True, "dietary": []},
+        {"id": "r_001_3", "name": "Gindungo caseiro", "price": 1200, "category": "Molhos", "available": True, "dietary": ["vegetariano"]},
     ],
     "r_005": [
-        {"name": "Mufete completo (cabra + peixe grelhado + feijão)", "price": 7900, "category": "Pratos principais", "available": True},
-        {"name": "Peixe grelhado individual", "price": 5500, "category": "Pratos principais", "available": True},
-        {"name": "Cerveja Cuca 33cl", "price": 450, "category": "Bebidas", "available": True},
+        {"id": "r_005_1", "name": "Mufete completo (cabra + peixe grelhado + feijão)", "price": 7900, "category": "Pratos principais", "available": True, "dietary": []},
+        {"id": "r_005_2", "name": "Peixe grelhado individual", "price": 5500, "category": "Pratos principais", "available": True, "dietary": ["sem_gluten"]},
+        {"id": "r_005_3", "name": "Cerveja Cuca 33cl", "price": 450, "category": "Bebidas", "available": True, "dietary": []},
     ],
     "r_002": [
-        {"name": "Mufete tradicional", "price": 8500, "category": "Pratos principais", "available": True},
-        {"name": "Moamba de ginguba", "price": 5200, "category": "Pratos principais", "available": True},
+        {"id": "r_002_1", "name": "Mufete tradicional", "price": 8500, "category": "Pratos principais", "available": True, "dietary": []},
+        {"id": "r_002_2", "name": "Moamba de ginguba", "price": 5200, "category": "Pratos principais", "available": True, "dietary": []},
     ],
     "r_006": [
-        {"name": "Pizza margherita 30cm", "price": 3500, "category": "Pizzas", "available": True},
-        {"name": "Pizza 4 queijos 30cm", "price": 4500, "category": "Pizzas", "available": True},
+        {"id": "r_006_1", "name": "Pizza margherita 30cm", "price": 3500, "category": "Pizzas", "available": True, "dietary": ["vegetariano"]},
+        {"id": "r_006_2", "name": "Pizza 4 queijos 30cm", "price": 4500, "category": "Pizzas", "available": True, "dietary": ["vegetariano"]},
     ],
 }
 
@@ -92,6 +93,20 @@ _MOCK_GROCERY_PRODUCTS = {
     ],
 }
 
+_MOCK_PROMOTIONS = [
+    {"id": "p_001", "code": "PRIMEIRA10", "title": "10% desconto primeira encomenda", "discount_pct": 10, "min_order_kz": 3000, "valid_until": "2026-12-31"},
+    {"id": "p_002", "code": "ENTREGAGRATIS", "title": "Entrega grátis acima de 15.000 Kz", "discount_pct": 0, "min_order_kz": 15000, "valid_until": "2026-12-15"},
+    {"id": "p_003", "code": "SUSHI20", "title": "20% desconto no Sushi Luanda", "discount_pct": 20, "restaurant_id": "r_003", "valid_until": "2026-12-10"},
+    {"id": "p_004", "code": "MUFETE2X1", "title": "2 mufetes pelo preço de 1 (Mãe África)", "discount_pct": 50, "restaurant_id": "r_002", "valid_until": "2026-12-20"},
+]
+
+_MOCK_PAYMENT_METHODS = [
+    {"id": "pm_mcx",   "name": "Multicaixa Express", "type": "mobile_banking", "default": True},
+    {"id": "pm_cash",  "name": "Dinheiro na entrega", "type": "cash",          "default": False},
+    {"id": "pm_card",  "name": "Cartão Visa/Master",  "type": "card",          "default": False},
+    {"id": "pm_unite", "name": "Unitel Money",        "type": "mobile_money",  "default": False},
+]
+
 
 def _haversine_km(lat1: float, lng1: float, lat2: float, lng2: float) -> float:
     import math
@@ -104,15 +119,32 @@ def _haversine_km(lat1: float, lng1: float, lat2: float, lng2: float) -> float:
     return 2 * R * math.asin(math.sqrt(a))
 
 
+def _is_open_now(open_str: str, close_str: str) -> bool:
+    now = time.localtime()
+    now_min = now.tm_hour * 60 + now.tm_min
+    def to_min(s: str) -> int:
+        h, m = s.split(":")
+        return int(h) * 60 + int(m)
+    o, c = to_min(open_str), to_min(close_str)
+    if c <= o:
+        return now_min >= o or now_min <= c
+    return o <= now_min <= c
+
+
 # ---------------------------------------------------------------------------
 # API surface used by server.py
 # ---------------------------------------------------------------------------
 
-async def list_restaurants(latitude: float, longitude: float, cuisine: Optional[str], limit: int) -> list[dict[str, Any]]:
+async def list_restaurants(latitude: float, longitude: float, cuisine: Optional[str], limit: int,
+                           dietary: Optional[str] = None, open_now: bool = False) -> list[dict[str, Any]]:
     if CLIENT_MODE == "mock":
         results = list(_MOCK_RESTAURANTS)
         if cuisine:
             results = [r for r in results if cuisine.lower() in r["cuisine"].lower()]
+        if dietary:
+            results = [r for r in results if dietary.lower() in r.get("dietary", [])]
+        if open_now:
+            results = [r for r in results if _is_open_now(r["open"], r["close"])]
         results.sort(key=lambda r: _haversine_km(latitude, longitude, r["lat"], r["lng"]))
         return results[:limit]
     raise NotImplementedError("TUPUCA_MODE=official requer implementação da API oficial.")
@@ -124,7 +156,21 @@ async def restaurant_menu(restaurant_id: str, max_items: int) -> list[dict[str, 
     raise NotImplementedError("TUPUCA_MODE=official requer implementação da API oficial.")
 
 
-async def search_dish(query: str, max_price: Optional[float], radius_km: float, limit: int) -> list[dict[str, Any]]:
+async def restaurant_hours(restaurant_id: str) -> dict[str, Any] | None:
+    if CLIENT_MODE == "mock":
+        r = next((x for x in _MOCK_RESTAURANTS if x["id"] == restaurant_id), None)
+        if not r:
+            return None
+        return {
+            "id": r["id"], "name": r["name"],
+            "open": r["open"], "close": r["close"],
+            "is_open_now": _is_open_now(r["open"], r["close"]),
+        }
+    raise NotImplementedError("TUPUCA_MODE=official requer implementação da API oficial.")
+
+
+async def search_dish(query: str, max_price: Optional[float], radius_km: float, limit: int,
+                      dietary: Optional[str] = None) -> list[dict[str, Any]]:
     if CLIENT_MODE == "mock":
         q = query.lower()
         out = []
@@ -134,7 +180,10 @@ async def search_dish(query: str, max_price: Optional[float], radius_km: float, 
                 continue
             for item in menu:
                 if q in item["name"].lower() and (max_price is None or item["price"] <= max_price):
+                    if dietary and dietary.lower() not in item.get("dietary", []):
+                        continue
                     out.append({
+                        "dish_id": item["id"],
                         "dish_name": item["name"],
                         "price": item["price"],
                         "restaurant_id": rid,
@@ -156,6 +205,7 @@ async def compare_dish(dish_name: str, radius_km: float) -> list[dict[str, Any]]
             for item in menu:
                 if q in item["name"].lower():
                     out.append({
+                        "restaurant_id": rid,
                         "restaurant_name": restaurant["name"],
                         "price": item["price"],
                         "eta_min": restaurant["eta_min"],
@@ -199,6 +249,29 @@ async def grocery_search(store_id: str, query: str, limit: int) -> list[dict[str
 
 async def delivery_estimate(address: str, restaurant_id: Optional[str], store_id: Optional[str]) -> dict[str, Any]:
     if CLIENT_MODE == "mock":
-        # Mock heurístico: distância ~3km, 25 min, taxa 1800 Kz
         return {"address": address, "eta_min": 25, "fee_kz": 1800, "distance_km": 3.0}
     raise NotImplementedError("TUPUCA_MODE=official requer implementação da API oficial.")
+
+
+async def list_promotions(restaurant_id: Optional[str] = None) -> list[dict[str, Any]]:
+    if CLIENT_MODE == "mock":
+        out = list(_MOCK_PROMOTIONS)
+        if restaurant_id:
+            out = [p for p in out if p.get("restaurant_id") in (None, restaurant_id)]
+        return out
+    raise NotImplementedError("TUPUCA_MODE=official requer implementação da API oficial.")
+
+
+async def list_payment_methods() -> list[dict[str, Any]]:
+    if CLIENT_MODE == "mock":
+        return list(_MOCK_PAYMENT_METHODS)
+    raise NotImplementedError("TUPUCA_MODE=official requer implementação da API oficial.")
+
+
+def lookup_dish(dish_id: str) -> Optional[dict[str, Any]]:
+    """Síncrono: devolve o prato pelo id (usado para adicionar ao carrinho)."""
+    for rid, menu in _MOCK_MENUS.items():
+        for item in menu:
+            if item["id"] == dish_id:
+                return {**item, "restaurant_id": rid}
+    return None

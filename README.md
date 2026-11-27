@@ -11,19 +11,55 @@ Servidor MCP (Model Context Protocol) **scaffold** para a **Tupuca+** (super-app
 
 ## O que está feito
 
-9 ferramentas MCP com contratos estáveis:
+**21 ferramentas MCP** com contratos estáveis, cobrindo descoberta, carrinho, encomendas, favoritos e promoções:
 
+### Descoberta
 | Ferramenta | Função |
 |---|---|
-| `tupuca_list_restaurants` | Restaurantes por proximidade, filtro de cozinha |
-| `tupuca_restaurant_menu` | Carta completa de um restaurante |
-| `tupuca_search_dish` | Procura prato (ex. "mufete") com filtro de preço |
+| `tupuca_list_restaurants` | Restaurantes por proximidade, filtros de cozinha, dieta, horário |
+| `tupuca_restaurant_menu` | Carta completa de um restaurante (com ids por prato) |
+| `tupuca_restaurant_hours` | Horário e se está aberto agora |
+| `tupuca_search_dish` | Procura prato (ex. "mufete") com filtros de preço e dieta |
 | `tupuca_compare_dish` | Compara o mesmo prato em vários restaurantes |
-| `tupuca_list_pharmacies` | Farmácias próximas, filtro 24 h |
-| `tupuca_find_medicine` | Procura medicamento, vê preço e se precisa de receita |
+
+### Farmácias e mercearias
+| Ferramenta | Função |
+|---|---|
+| `tupuca_list_pharmacies` | Farmácias próximas, filtro 24h |
+| `tupuca_find_medicine` | Procura medicamento, preço, se precisa de receita |
 | `tupuca_list_grocery_stores` | Mercearias e supermercados |
 | `tupuca_grocery_search` | Procura produto numa mercearia |
+
+### Entrega, pagamento, promoções
+| Ferramenta | Função |
+|---|---|
 | `tupuca_delivery_estimate` | Tempo e taxa de entrega estimados |
+| `tupuca_list_promotions` | Cupões activos (opcional: por restaurante) |
+| `tupuca_list_payment_methods` | Multicaixa Express, Unitel Money, cartão, dinheiro |
+
+### Carrinho
+| Ferramenta | Função |
+|---|---|
+| `tupuca_cart_add` | Adiciona prato ao carrinho (qty + notas) |
+| `tupuca_cart_view` | Vê carrinho e subtotal |
+| `tupuca_cart_remove` | Remove item pelo índice |
+| `tupuca_cart_clear` | Esvazia carrinho |
+
+### Encomendas
+| Ferramenta | Função |
+|---|---|
+| `tupuca_place_order` | Fecha encomenda (com opção de agendar) |
+| `tupuca_order_status` | Estado + localização do estafeta |
+| `tupuca_order_history` | Últimas encomendas |
+| `tupuca_reorder` | Repete uma encomenda antiga para o carrinho |
+| `tupuca_rate_order` | Avalia encomenda entregue (1-5 estrelas) |
+
+### Favoritos
+| Ferramenta | Função |
+|---|---|
+| `tupuca_favorites_add` | Marca restaurante / prato / farmácia favorito |
+| `tupuca_favorites_list` | Lista favoritos por categoria |
+| `tupuca_favorites_remove` | Remove favorito |
 
 Casos de uso práticos:
 
@@ -31,15 +67,23 @@ Casos de uso práticos:
 >
 > "compara preços do paracetamol nas farmácias 24h"
 >
-> "quanto custa entregar em Talatona a partir da Pizza Pronta?"
+> "adiciona 2 pizzas margherita ao carrinho e encomenda para Talatona"
+>
+> "repete a minha última encomenda e agenda para amanhã às 12h30"
+>
+> "mostra promoções activas e aplica a maior se valer para a Mãe África"
+
+## Persistência local
+
+Carrinho, encomendas, favoritos e avaliações são guardados em `~/.tupuca-mcp/state.json`. No modo OFFICIAL este armazenamento é substituído por chamadas à API Tupuca.
 
 ## Para a Tupuca+
 
 Este projecto é um **convite à colaboração oficial**. O que proponho:
 
-1. A Tupuca+ concede acesso de leitura (API key sandbox ou endpoints documentados) para: restaurantes, cartas, mercearias, farmácias, estimativas de entrega.
+1. A Tupuca+ concede acesso de leitura e escrita (API key sandbox ou endpoints documentados) para: restaurantes, cartas, carrinho, encomendas, pagamentos, estimativas.
 2. Eu (Carlos Rasgado) implemento a ligação em `tupuca_client.py`, open source, sob a vossa alçada e com a vossa marca.
-3. Zero custo para a Tupuca. Os utilizadores finais (Claude Desktop, Cursor, ChatGPT Pro) instalam, autenticam-se com uma chave Tupuca e passam a consultar o catálogo via linguagem natural.
+3. Zero custo para a Tupuca. Os utilizadores finais (Claude Desktop, Cursor, ChatGPT Pro) instalam, autenticam-se com uma chave Tupuca e passam a encomendar via linguagem natural.
 
 Contacto: **rasgadocarlos2@gmail.com** · LinkedIn: [carlos-rasgado-a97428389](https://www.linkedin.com/in/carlos-rasgado-a97428389/)
 
@@ -77,11 +121,12 @@ Configuração para Claude Desktop (`claude_desktop_config.json`):
 
 ## Roadmap
 
-- [x] Scaffold com 9 tools + modo mock
+- [x] Scaffold com 21 tools + modo mock
+- [x] Carrinho + encomendas + favoritos + promoções + agendamento
 - [ ] Autorização oficial da Tupuca+
-- [ ] Implementação real em `tupuca_client.py` (restaurantes, cartas, farmácias, mercearias)
+- [ ] Implementação real em `tupuca_client.py` (restaurantes, cartas, farmácias, mercearias, encomendas)
 - [ ] Testes de integração contra sandbox oficial
-- [ ] Cache local SQLite (histórico de encomendas, favoritos) — reusar o módulo do `angomart-mcp`
+- [ ] Rastreamento de estafeta em tempo real via WebSocket
 - [ ] Multi-vendor: comparar o mesmo produto entre Tupuca+, Kibabo e AngoMart
 
 ## Licença
