@@ -4,6 +4,7 @@
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![Status](https://img.shields.io/badge/status-scaffold-orange)]()
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![tupuca-mcp MCP server](https://glama.ai/mcp/servers/rasgadocarlos2-jpg/tupuca-mcp/badges/score.svg)](https://glama.ai/mcp/servers/rasgadocarlos2-jpg/tupuca-mcp)
 
 Servidor MCP (Model Context Protocol) **scaffold** para a **Tupuca+** (super-app angolana de delivery: restaurantes, mercearias, farmácias).
 
